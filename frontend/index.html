@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AeroRAG - AI PDF Assistant & Vector Search Inspector</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="app-container">
+        <!-- HEADER -->
+        <header class="main-header">
+            <div class="brand">
+                <div class="brand-logo">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#brandGrad)" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="url(#brandGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="url(#brandGrad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="brandGrad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#a855f7"/>
+                                <stop offset="1" stop-color="#6366f1"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1>AeroRAG <span class="badge-tag">v1.0</span></h1>
+            </div>
+            
+            <div class="header-status">
+                <div id="status-indicator" class="status-indicator status-empty">
+                    <span class="status-dot"></span>
+                    <span id="status-text">Memuat status...</span>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <button id="btn-settings" class="btn btn-secondary btn-icon-only" title="Pengaturan API Key">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </button>
+            </div>
+        </header>
+
+        <!-- MAIN LAYOUT -->
+        <main class="main-layout">
+            <!-- SIDEBAR: CHAT HISTORY -->
+            <aside class="sidebar-section glass-card">
+                <button id="btn-new-chat" class="btn btn-new-chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    Percakapan Baru
+                </button>
+                <div class="sidebar-divider"></div>
+                <div class="sessions-list-container">
+                    <h3>Riwayat Diskusi</h3>
+                    <ul id="sessions-list" class="sessions-list">
+                        <!-- Rendered dynamically in app.js -->
+                    </ul>
+                </div>
+            </aside>
+            <!-- LEFT AREA: UPLOAD & CHAT -->
+            <section class="chat-section">
+                <!-- Empty State: Upload File -->
+                <div id="upload-container" class="upload-container">
+                    <div class="glass-card upload-card">
+                        <div class="drop-zone" id="drop-zone">
+                            <div class="drop-zone-content">
+                                <div class="upload-icon-container">
+                                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="glow-icon">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                        <polyline points="17 8 12 3 7 8"></polyline>
+                                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                                    </svg>
+                                </div>
+                                <h3>Unggah Dokumen PDF (Multi-PDF)</h3>
+                                <p class="drop-zone-desc">Seret dan lepas file PDF di sini, atau klik untuk memilih</p>
+                                <span class="file-limits">Mendukung satu atau banyak file PDF sekaligus</span>
+                                <input type="file" id="file-input" accept=".pdf" style="display: none;" multiple>
+                            </div>
+                        </div>
+
+                        <div id="upload-progress-container" class="upload-progress-container hidden">
+                            <div class="progress-details">
+                                <span id="upload-filename">nama_file.pdf</span>
+                                <span id="upload-percent">0%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div id="upload-progress-bar" class="progress-bar-fill" style="width: 0%;"></div>
+                            </div>
+                            <div id="upload-status-text" class="progress-status">Mengunggah dan mengekstrak teks...</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Chat UI Container (Hidden by default, shown when index is ready) -->
+                <div id="chat-container" class="chat-container glass-card hidden">
+                    <div class="chat-messages" id="chat-messages">
+                        <!-- Welcome message -->
+                        <div class="message system-message">
+                            <div class="message-content">
+                                Selamat datang! Dokumen PDF berhasil diproses dan disimpan ke indeks FAISS. Anda dapat mengajukan pertanyaan mengenai isi dokumen tersebut.
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Input -->
+                    <div class="chat-input-area">
+                        <form id="chat-form" class="chat-form">
+                            <div class="model-select-wrapper">
+                                <select id="model-select" class="model-select" title="Pilih Model LLM">
+                                    <option value="gemini">Gemini</option>
+                                    <option value="openai">ChatGPT</option>
+                                    <option value="grok">Grok</option>
+                                </select>
+                            </div>
+                            <textarea id="chat-input" placeholder="Tanyakan sesuatu tentang PDF ini..." rows="1" required></textarea>
+                            <button type="submit" id="btn-send" class="btn btn-primary btn-icon-only" title="Kirim Pertanyaan">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                        <div class="chat-input-footer">
+                            <span id="model-info-footer">Menggunakan Gemini 2.5 Flash • Multi-PDF Search (FAISS)</span>
+                            <button id="btn-add-document" class="btn-link">Tambah Dokumen PDF</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- RIGHT AREA: RAG INSPECTOR -->
+            <section class="inspector-section">
+                <div class="glass-card inspector-card">
+                    <div class="inspector-header">
+                        <h2>Vector Search Inspector</h2>
+                        <span class="inspector-subtitle">Visualisasi Chunk Dokumen Terkait</span>
+                    </div>
+
+                    <!-- Info Index -->
+                    <div class="index-meta-box">
+                        <div class="meta-row">
+                            <span class="meta-label">Total Chunk:</span>
+                            <span id="meta-chunks" class="meta-value">0 Chunks</span>
+                        </div>
+                        <div class="meta-row">
+                            <span class="meta-label">Database:</span>
+                            <span class="meta-value badge-db">FAISS Index</span>
+                        </div>
+                        
+                        <div class="active-files-container">
+                            <div class="active-files-header">
+                                <span>Dokumen Terindeks:</span>
+                                <button id="btn-clear-db" class="btn-clear-db" title="Hapus semua dokumen">Kosongkan</button>
+                            </div>
+                            <ul id="active-files-list" class="active-files-list">
+                                <li class="file-list-empty">Tidak ada dokumen</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Retrieved Chunks Container -->
+                    <div class="retrieved-chunks-list" id="chunks-list">
+                        <!-- Empty state -->
+                        <div class="chunks-empty-state" id="chunks-empty">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="opacity: 0.4;">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                                <path d="M8 11h6"></path>
+                            </svg>
+                            <p>Tanyakan sesuatu di panel chat untuk melihat chunk terdekat yang dicari dari database FAISS.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- SETTINGS MODAL -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="glass-card modal-content">
+            <div class="modal-header">
+                <h2>Pengaturan RAG</h2>
+                <button id="btn-close-modal" class="btn-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="api-key-input">Gemini API Key</label>
+                    <div class="api-key-input-container">
+                        <input type="password" id="api-key-input" placeholder="Masukkan API Key Gemini Anda...">
+                        <button id="btn-toggle-key-visibility" class="btn-toggle-visibility" type="button">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="form-help">API Key ini akan dikirimkan di setiap request ke backend. Kunci Anda aman dan disimpan secara lokal di browser Anda.</span>
+                </div>
+                
+                <div class="form-group" style="margin-top: 16px;">
+                    <label for="openai-key-input">OpenAI API Key (ChatGPT)</label>
+                    <div class="api-key-input-container">
+                        <input type="password" id="openai-key-input" placeholder="Masukkan API Key OpenAI Anda...">
+                        <button id="btn-toggle-openai-key-visibility" class="btn-toggle-visibility" type="button">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="form-help">Digunakan jika Anda memilih ChatGPT sebagai model LLM. Kosongkan untuk menggunakan kunci default server.</span>
+                </div>
+                
+                <div class="form-group" style="margin-top: 16px;">
+                    <label for="grok-key-input">Grok API Key (xAI)</label>
+                    <div class="api-key-input-container">
+                        <input type="password" id="grok-key-input" placeholder="Masukkan API Key Grok Anda...">
+                        <button id="btn-toggle-grok-key-visibility" class="btn-toggle-visibility" type="button">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+                    <span class="form-help">Digunakan jika Anda memilih Grok sebagai model LLM. Kosongkan untuk menggunakan kunci default server.</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-cancel-settings" class="btn btn-secondary">Batal</button>
+                <button id="btn-save-settings" class="btn btn-primary">Simpan Perubahan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- NOTIFICATION CONTAINER -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
