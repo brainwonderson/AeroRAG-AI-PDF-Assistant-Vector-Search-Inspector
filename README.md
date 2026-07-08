@@ -181,5 +181,9 @@ Keamanan adalah prioritas utama. Semua kunci API yang dimasukkan melalui antarmu
 
 ---
 
+# Dokumentasi
+<img width="1893" height="804" alt="Screenshot 2026-07-06 082752" src="https://github.com/user-attachments/assets/7a2409b8-1305-487d-b237-465b7b541d7c" />
+
+
 ## 📄 Lisensi
 Proyek ini didistribusikan di bawah lisensi MIT. Silakan gunakan, modifikasi, dan kembangkan secara bebas sesuai kebutuhan Anda!
